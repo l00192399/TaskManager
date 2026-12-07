@@ -1,4 +1,4 @@
-package com.example.adder;
+package com.example.taskmanager;
 
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
@@ -10,3 +10,4 @@ import org.junit.platform.suite.api.Suite;
 })
 public class AdderTestSuite {
 }
+
