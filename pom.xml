@@ -13,10 +13,10 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>adder</artifactId>
+    <artifactId>taskmanager</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>adder</name>
-    <description>Simple number adder</description>
+    <name>taskmanager</name>
+    <description>Simple task management application</description>
 
     <properties>
         <java.version>21</java.version>
@@ -56,3 +56,4 @@
     </build>
 
 </project>
+
