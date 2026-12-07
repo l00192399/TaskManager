@@ -1,4 +1,4 @@
-package com.example.adder;
+package com.example.taskmanager;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

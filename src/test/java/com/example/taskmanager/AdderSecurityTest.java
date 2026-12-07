@@ -1,4 +1,4 @@
-package com.example.adder;
+package com.example.taskmanager;
 
 import org.junit.jupiter.api.Test;
 
@@ -25,3 +25,4 @@ class AdderSecurityTest {
                 .allMatch(method -> method.getName().equals("add")));
     }
 }
+

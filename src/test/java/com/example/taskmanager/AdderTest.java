@@ -1,4 +1,4 @@
-package com.example.adder;
+package com.example.taskmanager;
 
 import org.junit.jupiter.api.Test;
 
@@ -26,3 +26,4 @@ class AdderTest {
         assertEquals(7, Adder.add(7, 0));
     }
 }
+
