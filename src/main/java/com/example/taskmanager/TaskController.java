@@ -30,9 +30,38 @@ public class TaskController {
             taskService.createTask(title, description);
             return "redirect:/tasks";
         } catch (IllegalArgumentException e) {
-            model.addAttribute("error", e.getMessage());
-            model.addAttribute("tasks", taskService.getAllTasks());
-            return "tasks";
+            return showError(model, e.getMessage());
         }
+    }
+
+    @PostMapping("/{id}/edit")
+    public String updateTask(
+            @PathVariable("id") long id,
+            @RequestParam(name = "title", defaultValue = "") String title,
+            @RequestParam(name = "description", defaultValue = "") String description,
+            Model model) {
+
+        try {
+            taskService.updateTask(id, title, description);
+            return "redirect:/tasks";
+        } catch (IllegalArgumentException e) {
+            return showError(model, e.getMessage());
+        }
+    }
+
+    @PostMapping("/{id}/delete")
+    public String deleteTask(@PathVariable("id") long id, Model model) {
+        try {
+            taskService.deleteTask(id);
+            return "redirect:/tasks";
+        } catch (IllegalArgumentException e) {
+            return showError(model, e.getMessage());
+        }
+    }
+
+    private String showError(Model model, String error) {
+        model.addAttribute("error", error);
+        model.addAttribute("tasks", taskService.getAllTasks());
+        return "tasks";
     }
 }

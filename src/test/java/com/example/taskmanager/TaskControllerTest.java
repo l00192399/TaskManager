@@ -23,10 +23,9 @@ class TaskControllerTest {
     void testCreateTask() {
         TaskService service = new TaskService();
         TaskController controller = new TaskController(service);
-        ExtendedModelMap model = new ExtendedModelMap();
 
         assertEquals("redirect:/tasks",
-                controller.createTask("Study", "", model));
+                controller.createTask("Study", "", new ExtendedModelMap()));
 
         assertEquals(1, service.getAllTasks().size());
     }
@@ -40,5 +39,65 @@ class TaskControllerTest {
         assertEquals("tasks", controller.createTask("", "", model));
         assertEquals("Title cannot be empty", model.get("error"));
         assertTrue(service.getAllTasks().isEmpty());
+    }
+
+    @Test
+    void testUpdateTask() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+        TaskController controller = new TaskController(service);
+
+        assertEquals("redirect:/tasks",
+                controller.updateTask(task.getId(), "Study Java",
+                        "Revision", new ExtendedModelMap()));
+
+        assertEquals("Study Java", task.getTitle());
+        assertEquals("Revision", task.getDescription());
+    }
+
+    @Test
+    void testDeleteTask() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+        TaskController controller = new TaskController(service);
+
+        assertEquals("redirect:/tasks",
+                controller.deleteTask(task.getId(), new ExtendedModelMap()));
+
+        assertTrue(service.getAllTasks().isEmpty());
+    }
+
+    @Test
+    void testInvalidUpdate() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+        TaskController controller = new TaskController(service);
+        ExtendedModelMap model = new ExtendedModelMap();
+
+        assertEquals("tasks",
+                controller.updateTask(task.getId(), "", "", model));
+
+        assertEquals("Title cannot be empty", model.get("error"));
+        assertEquals("Study", task.getTitle());
+    }
+
+    @Test
+    void testUpdateNonExistingTask() {
+        TaskController controller = new TaskController(new TaskService());
+        ExtendedModelMap model = new ExtendedModelMap();
+
+        assertEquals("tasks",
+                controller.updateTask(999, "Study", "", model));
+
+        assertEquals("Task not found", model.get("error"));
+    }
+
+    @Test
+    void testDeleteNonExistingTask() {
+        TaskController controller = new TaskController(new TaskService());
+        ExtendedModelMap model = new ExtendedModelMap();
+
+        assertEquals("tasks", controller.deleteTask(999, model));
+        assertEquals("Task not found", model.get("error"));
     }
 }
