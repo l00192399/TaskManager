@@ -40,4 +40,52 @@ class TaskServiceTest {
 
         assertTrue(service.getAllTasks().isEmpty());
     }
+
+    @Test
+    void testUpdateTask() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+
+        service.updateTask(task.getId(), "Study Java", "Revise JUnit");
+
+        assertEquals("Study Java", task.getTitle());
+        assertEquals("Revise JUnit", task.getDescription());
+    }
+
+    @Test
+    void testDeleteTask() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+
+        service.deleteTask(task.getId());
+
+        assertTrue(service.getAllTasks().isEmpty());
+    }
+
+    @Test
+    void testInvalidUpdate() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateTask(task.getId(), "", ""));
+
+        assertEquals("Study", task.getTitle());
+    }
+
+    @Test
+    void testUpdateNonExistingTask() {
+        TaskService service = new TaskService();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.updateTask(999, "Study", ""));
+    }
+
+    @Test
+    void testDeleteNonExistingTask() {
+        TaskService service = new TaskService();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.deleteTask(999));
+    }
 }
