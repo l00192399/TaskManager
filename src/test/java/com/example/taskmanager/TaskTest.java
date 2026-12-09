@@ -2,6 +2,7 @@ package com.example.taskmanager;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.time.LocalDate;
 
 class TaskTest {
 
@@ -58,4 +59,33 @@ class TaskTest {
         assertThrows(IllegalArgumentException.class,
                 () -> task.setTitle(""));
     }
+
+    @Test
+    void testDefaultPriorityAndDueDate() {
+        Task task = new Task(1, "Study", "");
+
+        assertEquals(Task.Priority.MEDIUM, task.getPriority());
+        assertNull(task.getDueDate());
+    }
+
+    @Test
+    void testPriorityAndDueDate() {
+        Task task = new Task(1, "Study", "");
+        LocalDate date = LocalDate.of(2027, 1, 15);
+
+        task.setPriority(Task.Priority.HIGH);
+        task.setDueDate(date);
+
+        assertEquals(Task.Priority.HIGH, task.getPriority());
+        assertEquals(date, task.getDueDate());
+    }
+
+    @Test
+    void testNullPriority() {
+        Task task = new Task(1, "Study", "");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> task.setPriority(null));
+    }
+
 }
