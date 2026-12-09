@@ -38,4 +38,9 @@ public class TaskService {
         Task task = getTaskById(id);
         tasks.remove(task);
     }
+
+    public synchronized void setTaskCompleted(long id, boolean completed) {
+        Task task = getTaskById(id);
+        task.setCompleted(completed);
+    }
 }

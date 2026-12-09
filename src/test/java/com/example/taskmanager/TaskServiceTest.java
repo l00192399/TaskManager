@@ -88,4 +88,25 @@ class TaskServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> service.deleteTask(999));
     }
+
+    @Test
+    void testTaskStatusChange() {
+        TaskService service = new TaskService();
+        Task task = service.createTask("Study", "");
+
+        service.setTaskCompleted(task.getId(), true);
+        assertTrue(task.isCompleted());
+
+        service.setTaskCompleted(task.getId(), false);
+        assertFalse(task.isCompleted());
+    }
+
+    @Test
+    void testStatusChangeForNonExistingTask() {
+        TaskService service = new TaskService();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.setTaskCompleted(999, true));
+    }
+
 }
