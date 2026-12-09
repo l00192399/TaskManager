@@ -3,6 +3,7 @@ package com.example.taskmanager;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
 
 @Service
 public class TaskService {
@@ -11,7 +12,12 @@ public class TaskService {
     private long nextId = 1;
 
     public synchronized Task createTask(String title, String description) {
-        Task task = new Task(nextId, title, description);
+        return createTask(title, description, Task.Priority.MEDIUM, null);
+    }
+
+    public synchronized Task createTask(String title, String description,
+                                        Task.Priority priority, LocalDate dueDate) {
+        Task task = new Task(nextId, title, description, priority, dueDate);
         tasks.add(task);
         nextId++;
         return task;
@@ -34,13 +40,25 @@ public class TaskService {
         task.setDescription(description);
     }
 
-    public synchronized void deleteTask(long id) {
+    public synchronized void updateTask(long id, String title, String description,
+                                        Task.Priority priority, LocalDate dueDate) {
         Task task = getTaskById(id);
-        tasks.remove(task);
+
+        if (priority == null) {
+            throw new IllegalArgumentException("Priority is required");
+        }
+
+        task.setTitle(title);
+        task.setDescription(description);
+        task.setPriority(priority);
+        task.setDueDate(dueDate);
+    }
+
+    public synchronized void deleteTask(long id) {
+        tasks.remove(getTaskById(id));
     }
 
     public synchronized void setTaskCompleted(long id, boolean completed) {
-        Task task = getTaskById(id);
-        task.setCompleted(completed);
+        getTaskById(id).setCompleted(completed);
     }
 }
