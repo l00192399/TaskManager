@@ -54,6 +54,16 @@
                       method="post">
                     <button type="submit">Delete</button>
                 </form>
+
+                <form th:action="@{/tasks/{id}/status(id=${task.id})}"
+                    method="post">
+                    <button type="submit"
+                            name="completed"
+                            th:value="${!task.completed}"
+                            th:text="${task.completed ? 'Mark Pending' : 'Mark Completed'}">
+                    </button>
+                </form>
+
             </td>
         </tr>
     </table>

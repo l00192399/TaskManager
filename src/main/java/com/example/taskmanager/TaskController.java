@@ -64,4 +64,19 @@ public class TaskController {
         model.addAttribute("tasks", taskService.getAllTasks());
         return "tasks";
     }
+
+    @PostMapping("/{id}/status")
+    public String updateStatus(
+            @PathVariable("id") long id,
+            @RequestParam("completed") boolean completed,
+            Model model) {
+
+        try {
+            taskService.setTaskCompleted(id, completed);
+            return "redirect:/tasks";
+        } catch (IllegalArgumentException e) {
+            return showError(model, e.getMessage());
+        }
+    }
+
 }
